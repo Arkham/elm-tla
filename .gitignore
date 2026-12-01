@@ -1,0 +1,9 @@
+/target/
+/result
+/node_modules/
+/.direnv/
+elm-stuff/
+/examples/lamp/tests/ElmTlaTest.elm
+/examples/mochi/mochi.js
+/site/dist/
+/site/src/Snippets.elm

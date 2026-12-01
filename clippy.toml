@@ -1,0 +1,12 @@
+# Cargo.toml configures which lints are enabled; this file sets their thresholds.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+
+warn-on-all-wildcard-imports = true
+
+too-many-arguments-threshold = 5
+max-fn-params-bools = 0
+too-many-lines-threshold = 80
+excessive-nesting-threshold = 5

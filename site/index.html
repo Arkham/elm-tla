@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>elm-tla — Verify Elm code against a TLA+ model, for free</title>
+  <meta name="description" content="Check that your real Elm update function agrees with a TLA+ state machine—with zero boilerplate, zero encoders, and exhaustive elm-test verification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="site.js"></script>
+  <script>
+    // Swap out the prerendered snapshot so Elm renders into a clean node.
+    const node = document.createElement('div');
+    document.getElementById('app').replaceChildren(node);
+    const app = Elm.Site.init({
+      node,
+      flags: {
+        quoteUrl: 'https://elm-lang.org/api/random-quotes',
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      },
+    });
+    app.ports.copyText.subscribe((text) => {
+      navigator.clipboard?.writeText(text).catch(() => {});
+    });
+  </script>
+</body>
+</html>

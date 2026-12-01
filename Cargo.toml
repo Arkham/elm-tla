@@ -1,0 +1,73 @@
+[package]
+name = "elm-tla"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Check a finite Elm transition function against a TLA+ specification"
+license = "MIT"
+readme = "README.md"
+keywords = ["elm", "tla", "formal-methods", "testing", "state-machine"]
+categories = ["development-tools::testing"]
+
+[lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+cast_precision_loss = "allow"
+cfg_not_test = "warn"
+dbg_macro = "warn"
+derive_partial_eq_without_eq = "warn"
+excessive_nesting = "warn"
+let_underscore_must_use = "warn"
+map_err_ignore = "warn"
+mod_module_files = "warn"
+module_name_repetitions = "allow"
+multiple_inherent_impl = "warn"
+must_use_candidate = "allow"
+panic = "warn"
+partial_pub_fields = "warn"
+redundant_test_prefix = "warn"
+shadow_unrelated = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+wildcard_enum_match_arm = "warn"
+
+[lints.clippy.all]
+level = "warn"
+priority = -1
+
+[lints.clippy.pedantic]
+level = "warn"
+priority = -1
+
+[lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+trivial_numeric_casts = "warn"
+unnameable_types = "warn"
+unreachable_pub = "warn"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
+unstable_features = "forbid"
+unused_extern_crates = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+unused_must_use = "deny"
+
+[lints.rust.rust_2018_idioms]
+level = "warn"
+priority = -1
+
+[lints.rustdoc]
+broken_intra_doc_links = "warn"
+missing_crate_level_docs = "warn"
+
+[dependencies]
+serde_json = "1"
+tempfile = "3.27.0"
+
+[[bench]]
+name = "throughput"
+harness = false
