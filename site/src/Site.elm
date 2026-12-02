@@ -366,11 +366,13 @@ viewTopbar =
                 , span [ class "brand-name" ] [ text "elm-tla" ]
                 ]
             , nav [ class "nav", attribute "aria-label" "Primary" ]
-                [ a [ href "#how-it-works" ] [ text "How it works" ]
-                , a [ href "#mochi" ] [ text "Live Demo" ]
-                , a [ href "#reports" ] [ text "Case Studies" ]
-                , a [ href "#types" ] [ text "Types" ]
-                , a [ href "#start" ] [ text "Quick Start" ]
+                [ div [ class "nav-links" ]
+                    [ a [ href "#how-it-works" ] [ text "How it works" ]
+                    , a [ href "#mochi" ] [ text "Live Demo" ]
+                    , a [ href "#reports" ] [ text "Case Studies" ]
+                    , a [ href "#types" ] [ text "Types" ]
+                    , a [ href "#start" ] [ text "Quick Start" ]
+                    ]
                 , a [ class "nav-gh", href "https://github.com/Arkham/elm-tla" ] [ text "GitHub ↗" ]
                 ]
             ]
@@ -485,9 +487,9 @@ viewMochiSection copied mochi =
                     ]
                 ]
             , div [ class "mochi-layout" ]
-                [ lazy viewMochiCodeCards copied
-                , div [ class "mochi-stage" ]
+                [ div [ class "mochi-stage" ]
                     [ Html.map MochiMsg (lazy Mochi.view mochi) ]
+                , lazy viewMochiCodeCards copied
                 ]
             ]
         ]
@@ -495,7 +497,7 @@ viewMochiSection copied mochi =
 
 viewMochiCodeCards : Maybe CopyId -> Html Msg
 viewMochiCodeCards copied =
-    div [ class "stack" ]
+    div [ class "stack mochi-code" ]
         [ viewCodeCard copied CopyMochiTypes "examples/mochi/src/Pet.elm (types)" highlightedMochiTypes
         , viewCodeCard copied CopyMochiTla "examples/mochi/Mochi.tla" highlightedMochiTla
         ]
@@ -766,8 +768,8 @@ typeRow : List (Html msg) -> List (Html msg) -> List (Html msg) -> Html msg
 typeRow c1 c2 c3 =
     tr []
         [ td [] c1
-        , td [] c2
-        , td [] c3
+        , td [ attribute "data-label" "TLA+" ] c2
+        , td [ attribute "data-label" "Example" ] c3
         ]
 
 

@@ -21,6 +21,26 @@
   --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --section-pad: 5rem;
+  --head-gap: 2.5rem;
+  --gap: 1.25rem;
+  --card-pad: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --section-pad: 4rem;
+    --head-gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --section-pad: 3rem;
+    --head-gap: 1.75rem;
+    --gap: 0.875rem;
+    --card-pad: 1.15rem;
+  }
 }
 
 * {
@@ -39,6 +59,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;
@@ -49,9 +79,11 @@ a:hover {
   color: var(--accent-bright);
 }
 
+/* Ligatures would render TLA+ and Elm operators as glyphs readers can't type. */
 code,
 pre {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
 }
 
 :not(pre) > code {
@@ -66,12 +98,11 @@ pre {
 td code {
   background: transparent;
   padding: 0;
-  font-size: 0.88em;
-  white-space: normal;
+  font-size: 0.92em;
 }
 
 .wrap {
-  width: min(1080px, 92vw);
+  width: min(1080px, 100% - clamp(2.5rem, 8vw, 4rem));
   margin: 0 auto;
 }
 
@@ -94,6 +125,7 @@ td code {
 }
 
 .brand {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -115,32 +147,38 @@ td code {
 }
 
 .brand-name {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.96rem;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.nav {
+.nav,
+.nav-links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 1.35rem;
+  gap: 1.35rem;
+  min-width: 0;
   font-size: 0.9rem;
 }
 
-.nav a {
+.nav-links a {
   color: var(--ink-muted);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
-.nav a:hover {
+.nav-links a:hover {
   color: var(--ink);
 }
 
 .nav .nav-gh {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
   padding: 0.36rem 0.78rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -159,36 +197,36 @@ td code {
 
 /* Hero */
 .hero {
-  padding: 4rem 0 3.25rem;
+  padding: 4.5rem 0 var(--section-pad);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.98fr) minmax(340px, 1.02fr);
-  gap: 2.25rem;
+  gap: 2.5rem;
   align-items: center;
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
 }
 
 .hero h1 {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.25rem;
   max-width: 15ch;
-  font: 600 clamp(2.45rem, 4.6vw, 3.6rem)/1.05 var(--font-serif);
+  font: 600 clamp(2.3rem, 1.2rem + 3.4vw, 3.6rem)/1.04 var(--font-serif);
   letter-spacing: -0.028em;
 }
 
 .hero-lead {
-  margin: 0 0 1.85rem;
-  max-width: 48ch;
-  font-size: 1.08rem;
-  line-height: 1.65;
+  margin: 0 0 2rem;
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .btn {
@@ -416,15 +454,60 @@ td code {
   }
 }
 
-@media (max-width: 560px) {
-  .hero-art-pair {
-    flex-direction: column;
+/* On phones the links become a swipeable strip so the sticky bar stays one row. */
+@media (max-width: 760px) {
+  .topbar-inner {
     gap: 0.75rem;
+    padding: 0.5rem 0;
   }
 
-  .tangram-btn,
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .brand-tangram {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav {
+    flex: 1;
+    gap: 0.6rem;
+    justify-content: flex-end;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.84rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 0.4rem 0.9rem;
+    mask-image: linear-gradient(to right, transparent, #000 0.9rem, #000 calc(100% - 0.9rem), transparent);
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav .nav-gh {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Side by side even on phones: stacking doubles the hero's height for no gain. */
+@media (max-width: 560px) {
+  .hero-art-pair {
+    gap: 0.5rem;
+  }
+
+  .tangram-btn {
+    width: 42%;
+  }
+
   .cycle-wrap {
-    width: min(230px, 80%);
+    width: 54%;
   }
 }
 
@@ -441,7 +524,7 @@ td code {
 
 .pipe-step {
   position: relative;
-  padding: 1.25rem 1.3rem;
+  padding: 1.35rem 1.4rem 1.45rem;
 }
 
 .pipe-step + .pipe-step {
@@ -456,28 +539,30 @@ td code {
 }
 
 .pipe-step h3 {
-  margin: 0.35rem 0 0.35rem;
-  font-size: 0.98rem;
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
 .pipe-step p {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
 /* Sections */
 section {
-  padding: 3.5rem 0;
+  padding: var(--section-pad) 0;
   border-top: 1px solid var(--border);
 }
 
 .section-head {
-  margin-bottom: 2rem;
+  margin-bottom: var(--head-gap);
 }
 
 .section-kicker {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.75rem;
   font: 600 0.78rem/1.2 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -485,14 +570,16 @@ section {
 }
 
 section h2 {
-  margin: 0 0 0.65rem;
-  font: 600 clamp(1.7rem, 3.2vw, 2.35rem)/1.18 var(--font-serif);
+  margin: 0 0 1rem;
+  max-width: 26ch;
+  font: 600 clamp(1.75rem, 1.1rem + 2vw, 2.5rem)/1.14 var(--font-serif);
   letter-spacing: -0.02em;
 }
 
 .section-sub {
   margin: 0;
-  max-width: 64ch;
+  max-width: 62ch;
+  font-size: 1.0625rem;
   color: var(--ink-muted);
 }
 
@@ -500,36 +587,39 @@ section h2 {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: var(--gap);
 }
 
 .stack {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--gap);
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.4rem 1.5rem;
+  padding: var(--card-pad);
   box-shadow: var(--shadow);
 }
 
 .card h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 .card p {
   margin: 0 0 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 
@@ -561,11 +651,11 @@ section h2 {
 
 .code-card pre {
   margin: 0;
-  padding: 1.05rem 1.15rem;
+  padding: 1.1rem 1.2rem 1.2rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 0.81rem;
-  line-height: 1.55;
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 .copy-btn {
@@ -588,9 +678,13 @@ section h2 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.75rem;
+  padding: 2rem;
   margin-bottom: 1.5rem;
   box-shadow: var(--shadow);
+}
+
+.report:last-child {
+  margin-bottom: 0;
 }
 
 .report-head {
@@ -599,12 +693,30 @@ section h2 {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .report-title {
   margin: 0;
-  font: 600 1.45rem/1.2 var(--font-serif);
+  font: 600 1.5rem/1.2 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Keep prose at a readable measure; terminal output may run wider. */
+.report > p {
+  max-width: 46rem;
+}
+
+/* A label column keeps full-width callouts aligned with the terminal without overlong lines. */
+.report .callout {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.1rem 1.35rem;
+}
+
+.report > p {
+  margin: 0 0 1.25rem;
 }
 
 .report-title a {
@@ -618,8 +730,8 @@ section h2 {
 }
 
 .report-meta {
-  margin: 0.25rem 0 0;
-  font: 500 0.84rem/1.4 var(--font-mono);
+  margin: 0.5rem 0 0;
+  font: 500 0.8rem/1.55 var(--font-mono);
   color: var(--ink-muted);
 }
 
@@ -640,10 +752,15 @@ section h2 {
 }
 
 .callout {
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.2rem;
   border-radius: var(--radius-sm);
-  margin: 1rem 0;
-  font-size: 0.94rem;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.callout:last-child {
+  margin-bottom: 0;
 }
 
 .callout-bug {
@@ -711,25 +828,27 @@ section h2 {
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: var(--gap);
+  margin-bottom: 2.5rem;
 }
 
 .stat {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.2rem 1.35rem;
+  padding: 1.25rem 1.4rem;
 }
 
 .stat-value {
-  font: 600 2rem/1.1 var(--font-serif);
+  font: 600 2.25rem/1 var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--ink);
 }
 
 .stat-label {
-  margin-top: 0.25rem;
-  font-size: 0.88rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
@@ -778,8 +897,10 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.8rem 1rem;
+  vertical-align: top;
+  padding: 0.85rem 1.1rem;
   border-bottom: 1px solid var(--border);
+  line-height: 1.5;
 }
 
 th {
@@ -798,11 +919,19 @@ tr:last-child td {
 .mochi-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-  gap: 1.5rem;
+  gap: var(--gap);
   align-items: start;
 }
 
+.mochi-code {
+  grid-area: 1 / 1;
+}
+
+/* Pinned beside the long specs so the live pet stays in view while reading them. */
 .mochi-stage {
+  grid-area: 1 / 2;
+  position: sticky;
+  top: 5.5rem;
   display: grid;
   place-items: center;
   padding: 1.75rem 1.25rem;
@@ -828,8 +957,9 @@ tr:last-child td {
 }
 
 .mochi-stage h1 {
-  margin: 0.2rem 0 0.85rem;
-  font-size: 2.1rem;
+  margin: 0.3rem 0 0.9rem;
+  font: 600 2.1rem/1.1 var(--font-serif);
+  letter-spacing: -0.02em;
 }
 
 .mochi-stage .screen {
@@ -929,30 +1059,228 @@ tr:last-child td {
 /* Footer */
 footer {
   border-top: 1px solid var(--border);
-  padding: 2.25rem 0 3rem;
+  padding: 2.5rem 0 3rem;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1.5rem;
 }
 
 @media (max-width: 860px) {
   .hero-grid,
-  .pipeline,
   .grid-2,
   .grid-3,
-  .stats-strip,
   .mochi-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .hero-lead {
+    max-width: 54ch;
+  }
+
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipe-step:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .pipe-step:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .mochi-code,
+  .mochi-stage {
+    grid-area: auto;
+  }
+
+  .mochi-stage {
+    position: static;
+  }
+
+  .report {
+    padding: 1.6rem;
+  }
+
+  .report .callout {
+    display: block;
+    padding: 1rem 1.2rem;
+  }
+}
+
+/* Phones: drop a level of box nesting so prose and code keep a readable measure. */
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead {
+    margin-bottom: 1.6rem;
+    font-size: 1.0625rem;
+  }
+
+  .hero-grid {
+    gap: 1.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .pipeline {
     grid-template-columns: 1fr;
   }
 
   .pipe-step + .pipe-step {
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+
+  .pipe-step {
+    padding: 1.1rem 1.15rem 1.2rem;
+  }
+
+  section h2 {
+    margin-bottom: 0.85rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+  }
+
+  .callout {
+    padding: 0.85rem 1rem;
+  }
+
+  .code-header {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .code-card pre {
+    padding: 0.9rem 0.95rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .mochi-stage {
+    padding: 1.1rem 0.75rem;
+  }
+
+  .stats-strip {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.85rem 1.1rem;
+  }
+
+  .stat-value {
+    flex-shrink: 0;
+    min-width: 3ch;
+    font-size: 1.6rem;
+  }
+
+  .stat-label {
+    margin-top: 0;
+  }
+
+  .report,
+  .report:last-child {
+    margin: 0;
+    padding: 2rem 0 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .report + .report {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .report-title {
+    font-size: 1.35rem;
+  }
+
+  .report-head {
+    gap: 0.75rem;
+  }
+
+  /* Three columns can't fit a phone, so each row becomes a labelled card. */
+  .table-wrap {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  tr {
+    padding: 0.9rem 1rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  td,
+  tr:last-child td {
+    padding: 0;
+    border: 0;
+  }
+
+  td:first-child {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  td[data-label] + td[data-label] {
+    margin-top: 0.45rem;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font: 600 0.66rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
   }
 }
