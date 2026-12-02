@@ -59,19 +59,38 @@ jobs:
   nix:
     name: Nix Flake
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets cache-nix-action purge superseded caches.
+      actions: write
     steps:
       - uses: actions/checkout@v7
 
-      - uses: DeterminateSystems/nix-installer-action@main
+      # keep-outputs keeps build-time dependencies of rooted outputs alive through the cache's GC.
+      - uses: nixbuild/nix-quick-install-action@v36
+        with:
+          nix_conf: |
+            keep-env-derivations = true
+            keep-outputs = true
 
-      - uses: DeterminateSystems/magic-nix-cache-action@main
+      - name: Restore and save Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock', 'Cargo.lock', 'examples/elm-cache.nix') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 3G
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-primary-key: never
 
       - name: Build package
         run: nix build --print-build-logs
 
       # `nix build` already runs the Rust tests, and the npm job runs fmt and Clippy.
+      # The profile roots the dev shell so the cache's GC keeps its toolchain.
       - name: Check examples and website offline
-        run: nix develop --command bash -c 'bash examples/check.sh && bash scripts/build-site.sh'
+        run: nix develop --profile "$RUNNER_TEMP/nix-dev" --command bash -c 'bash examples/check.sh && bash scripts/build-site.sh'
 
   deploy:
     name: Deploy GitHub Pages
