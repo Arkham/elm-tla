@@ -14,9 +14,34 @@ reachable state against every possible message.
 
 ---
 
-## Quick Start
+## Install
 
-Choose whichever setup you prefer: **normal npm** or **Nix Flakes**.
+### npm (prebuilt binaries, no Rust required)
+
+```sh
+npm install --save-dev elm-tla
+npx elm-tla check src/Main.elm Main.tla
+```
+
+The npm package ships prebuilt binaries for macOS, Linux, and Windows and
+installs the TLA+ model checker (`everystate`) automatically. Your Elm project
+only needs `elm` and `elm-test`.
+
+### Cargo
+
+```sh
+cargo install elm-tla
+```
+
+Requires `everystate` and `elm-test` on `PATH` (or in your project's
+`node_modules/.bin`).
+
+---
+
+## Quick Start (this repository)
+
+To run the bundled examples (`lamp`, `mochi`, and the website), choose
+**normal npm** or **Nix Flakes**.
 
 ### Option 1: npm + Rust
 

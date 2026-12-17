@@ -320,3 +320,13 @@ fn rejects_configurations_that_merge_states_or_drop_transitions() {
         assert!(error.contains(&format!("{setting} {effect}")), "{error}");
     }
 }
+
+#[test]
+fn prints_version() {
+    let expected = format!("elm-tla {}\n", env!("CARGO_PKG_VERSION"));
+    for flag in ["--version", "-V"] {
+        let out = elm_tla(&[&flag]);
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8(out.stdout).unwrap(), expected);
+    }
+}

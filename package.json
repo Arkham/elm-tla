@@ -1,15 +1,50 @@
 {
   "name": "elm-tla",
   "version": "0.1.0",
-  "private": true,
   "description": "Check a finite Elm transition function against a TLA+ specification",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://arkham.github.io/elm-tla/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arkham/elm-tla.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Arkham/elm-tla/issues"
+  },
+  "keywords": [
+    "elm",
+    "tla",
+    "tlaplus",
+    "formal-methods",
+    "testing",
+    "state-machine"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "elm-tla": "bin/elm-tla.mjs"
+  },
+  "files": [
+    "bin/elm-tla.mjs",
+    "native",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "scripts": {
     "check:examples": "bash examples/check.sh",
     "build:site": "bash scripts/build-site.sh"
   },
+  "dependencies": {
+    "everystate": "0.4.1"
+  },
   "devDependencies": {
     "elm": "0.19.2-0",
-    "elm-test": "0.19.2-1",
-    "everystate": "0.4.1"
+    "elm-test": "0.19.2-1"
   }
 }

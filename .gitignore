@@ -1,5 +1,6 @@
 /target/
 /result
+/native/
 /node_modules/
 /.direnv/
 elm-stuff/

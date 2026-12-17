@@ -19,6 +19,8 @@ use suite::Entry;
 
 const USAGE: &str = "Usage: elm-tla check [--pure] <Module.elm> <Model.tla>\n       elm-tla suite [--pure] <Module.elm> <Model.tla>\ncheck runs the Elm tests. suite writes ElmTlaTest.elm to stdout.\nBy default, checks update : Msg -> Model -> ( Model, Cmd Msg ).\n--pure checks update : Msg -> Model -> Model.";
 
+const VERSION: &str = concat!("elm-tla ", env!("CARGO_PKG_VERSION"));
+
 #[derive(Debug)]
 struct RunSpec {
     module_file: PathBuf,
@@ -29,6 +31,7 @@ struct RunSpec {
 #[derive(Debug)]
 enum Action {
     Help,
+    Version,
     Suite(RunSpec),
     Check(RunSpec),
 }
@@ -37,6 +40,9 @@ impl Action {
     fn parse(args: &[String]) -> Result<Self, String> {
         if matches!(args, [help] if help == "--help" || help == "-h") {
             return Ok(Self::Help);
+        }
+        if matches!(args, [version] if version == "--version" || version == "-V") {
+            return Ok(Self::Version);
         }
         let (cmd, file, model, entry) = match args {
             [cmd, file, model] if file != "--pure" => (cmd.as_str(), file, model, Entry::WithCmd),
@@ -83,6 +89,10 @@ fn execute(args: &[String]) -> Result<(), String> {
     match Action::parse(args)? {
         Action::Help => {
             println!("{USAGE}");
+            Ok(())
+        }
+        Action::Version => {
+            println!("{VERSION}");
             Ok(())
         }
         Action::Suite(spec) => run_suite(&spec),

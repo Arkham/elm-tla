@@ -6,8 +6,27 @@ rust-version = "1.88"
 description = "Check a finite Elm transition function against a TLA+ specification"
 license = "MIT"
 readme = "README.md"
+homepage = "https://arkham.github.io/elm-tla/"
+repository = "https://github.com/Arkham/elm-tla"
 keywords = ["elm", "tla", "formal-methods", "testing", "state-machine"]
 categories = ["development-tools::testing"]
+include = [
+    "/src/**",
+    "/tests/**",
+    "/benches/**",
+    "/examples/lamp/elm.json",
+    "/examples/lamp/Lamp.tla",
+    "/examples/lamp/Lamp.cfg",
+    "/examples/lamp/src/**",
+    "/examples/mochi/elm.json",
+    "/examples/mochi/Mochi.tla",
+    "/examples/mochi/Mochi.cfg",
+    "/examples/mochi/src/**",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/LICENSE",
+]
 
 [lints.clippy]
 allow_attributes = "warn"
@@ -71,3 +90,8 @@ tempfile = "3.27.0"
 [[bench]]
 name = "throughput"
 harness = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
